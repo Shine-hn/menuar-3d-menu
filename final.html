@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <title>MenuAR - 3Dメニュー</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 1. model-viewerコンポーネントを読み込みます -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+    <!-- 2. 洗練されたデザインのためのCSSスタイリング -->
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f5f5f7; /* 少しグレーがかった背景色 */
+        }
+        .header {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1d1d1f; /* ダークグレーの文字色 */
+            margin: 0;
+        }
+        .menu-item {
+            background-color: #ffffff;
+            border-radius: 20px; /* 角をより丸く */
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12); /* 影を少し強調 */
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 22px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .item-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #007aff; /* 目を引く青色 */
+        }
+        .item-info {
+            padding: 20px 22px;
+        }
+        .description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+        }
+        model-viewer {
+            width: 100%;
+            height: 350px; /* 高さを少し大きく */
+            background-color: #ffffff;
+            --progress-bar-color: #1d1d1f; /* プログレスバーの色 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>3D Menu</h1>
+    </div>
+
+    <!-- メニュー項目 1: チーズバーガー -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>チーズバーガー</h2>
+            <span class="price">¥1,200</span>
+        </div>
+        <model-viewer
+            src="hamburger.glb"
+            ios-src="hamburger.usdz"
+            alt="チーズバーガーの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.05 0.05 0.05"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">ジューシーな100%ビーフパティと、とろけるチェダーチーズを特製バンズで挟んだ王道バーガー。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 2: ピザ -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>マルゲリータピザ</h2>
+            <span class="price">¥1,500</span>
+        </div>
+        <model-viewer
+            src="pizza.glb"
+            ios-src="pizza.usdz"
+            alt="ピザの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.3 0.3 0.3"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">イタリア産トマトソースと濃厚なモッツァレラ、フレッシュバジルを使った伝統的なナポリピッツァ。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 3: ステーキ -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>サーロインステーキ</h2>
+            <span class="price">¥2,800</span>
+        </div>
+        <model-viewer
+            src="steak.glb"
+            ios-src="steak.usdz"
+            alt="ステーキの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.9 0.9 0.9"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">厳選されたサーロインを絶妙な焼き加減で。肉本来の旨味を存分にお楽しみください。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 4: ラーメン -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>豚骨ラーメン</h2>
+            <span class="price">¥950</span>
+        </div>
+        <model-viewer
+            src="ramen.glb"
+            ios-src="ramen.usdz"
+            alt="ラーメンの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.9 0.9 0.9"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">長時間炊き出した濃厚な豚骨スープと、特製チャーシューが自慢の一杯です。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 5: 寿司 -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>寿司盛り合わせ</h2>
+            <span class="price">¥3,200</span>
+        </div>
+        <model-viewer
+            src="sushi.glb"
+            ios-src="sushi.usdz"
+            alt="寿司の3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="2 2 2"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">旬の新鮮な魚介を厳選した、彩り豊かな寿司の盛り合わせ。特上ネタをご堪能ください。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 6: パスタ -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>パスタ</h2>
+            <span class="price">¥1,400</span>
+        </div>
+        <model-viewer
+            src="pasta.glb"
+            ios-src="pasta.usdz"
+            alt="パスタの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.045 0.045 0.045"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">季節の食材をふんだんに使った、シェフこだわりの日替わりパスタです。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 7: カレー -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>ビーフカレー</h2>
+            <span class="price">¥1,300</span>
+        </div>
+        <model-viewer
+            src="curry.glb"
+            ios-src="curry.usdz"
+            alt="カレーの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.27 0.27 0.27"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">じっくり煮込んだ牛肉と、スパイスの効いた奥深い味わいの欧風ビーフカレー。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 8: パンケーキ -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>パンケーキ</h2>
+            <span class="price">¥1,600</span>
+        </div>
+        <model-viewer
+            src="pancakes.glb"
+            ios-src="pancakes.usdz"
+            alt="パンケーキの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.15 0.15 0.15"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">ふわふわの生地に、バターとメープルシロップを添えたクラシックなパンケーキです。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 9: パフェ -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>チョコレートパフェ</h2>
+            <span class="price">¥1,100</span>
+        </div>
+        <model-viewer
+            src="parfait.glb"
+            ios-src="parfait.usdz"
+            alt="パフェの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.003 0.003 0.003"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">濃厚なチョコレートアイスとビターなチョコムース、様々な食感が楽しめる贅沢なパフェ。</p>
+        </div>
+    </div>
+
+    <!-- メニュー項目 10: コーヒー -->
+    <div class="menu-item">
+        <div class="item-header">
+            <h2>ラテアートコーヒー</h2>
+            <span class="price">¥600</span>
+        </div>
+        <model-viewer
+            src="coffee.glb"
+            ios-src="coffee.usdz"
+            alt="コーヒーの3Dモデル"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" scale="0.9 0.9 0.9"
+            camera-controls auto-rotate shadow-intensity="1">
+        </model-viewer>
+        <div class="item-info">
+            <p class="description">バリスタが一杯ずつ丁寧に描くラテアート。豊かなミルクの甘みとエスプレッソのコクをお楽しみください。</p>
+        </div>
+    </div>
+
+</body>
+</html>
